@@ -1,0 +1,80 @@
+
+Singleton : Creates Single Instance for the application 
+
+References : http://javarevisited.blogspot.com/2011/03/10-interview-questions-on-singleton.html
+
+1. Eager Loading / Static : 
+
+public class SingleInstance {
+
+    private static SingleInstance singleInstance = new SingleInstance();
+
+    private SingleInstance(){}
+
+    public static SingleInstance getSingleInstance(){
+        return singleInstance;
+    }
+}
+
+public class TestInstance {
+
+    public static void main(String args[]){
+        SingleInstance instance = SingleInstance.getSingleInstance();
+        System.out.println(instance);
+        SingleInstance anotherInstance = SingleInstance.getSingleInstance();
+        System.out.println(anotherInstance);
+    }
+}
+
+Output : 
+com.example.demo.SingleInstance@372f7a8d
+com.example.demo.SingleInstance@372f7a8d
+
+2. lazy Loading 
+
+public class SingleInstance {
+
+    private static SingleInstance singleInstance = null;
+
+    private SingleInstance(){}
+
+    public static SingleInstance getSingleInstance(){
+
+        if(singleInstance ==null){
+            singleInstance = new SingleInstance();
+        }
+        return singleInstance;
+    }
+}
+
+Output : 
+
+com.example.demo.SingleInstance@372f7a8d
+com.example.demo.SingleInstance@372f7a8d
+
+Double Checking locking : 
+
+public class SingleInstance {
+
+    private static SingleInstance singleInstance = null;
+
+    private SingleInstance(){}
+
+    public static SingleInstance getSingleInstance(){
+
+        if(singleInstance ==null){
+            synchronized (SingleInstance.class) {
+                if(singleInstance == null) {
+                    singleInstance = new SingleInstance();
+                }
+            }
+        }
+        return singleInstance;
+    }
+}
+
+output : 
+
+com.example.demo.SingleInstance@372f7a8d
+com.example.demo.SingleInstance@372f7a8d
+
