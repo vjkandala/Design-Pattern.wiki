@@ -78,3 +78,7 @@ output :
 com.example.demo.SingleInstance@372f7a8d
 com.example.demo.SingleInstance@372f7a8d
 
+Preventing Breaking singleton Pattern : 
+
+https://dzone.com/articles/prevent-breaking-a-singleton-class-pattern
+
